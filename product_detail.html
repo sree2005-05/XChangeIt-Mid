@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product[1] }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='product_detail.css') }}">
+</head>
+
+<body>
+
+<div class="product-detail-container">
+
+    <!-- LEFT SIDE - IMAGE -->
+    <div class="product-image-section">
+
+        {% if product[6] %}
+            <img src="{{ url_for('static', filename='uploads/' + product[6]) }}" 
+                 alt="{{ product[1] }}">
+        {% else %}
+            <img src="{{ url_for('static', filename='default.png') }}" 
+                 alt="No Image">
+        {% endif %}
+
+    </div>
+
+    <!-- RIGHT SIDE - DETAILS -->
+    <div class="product-info-section">
+
+        <h1 class="product-title">{{ product[1] }}</h1>
+
+        <p class="product-price">₹ {{ product[2] }}</p>
+
+        <p class="product-description">
+            {{ product[3] }}
+        </p>
+
+        <div class="button-group">
+
+            <a href="{{ url_for('add_to_wishlist', product_id=product[0]) }}" 
+               class="wishlist-btn">
+               Add to Wishlist
+            </a>
+
+            <a href="{{ url_for('add_to_cart', product_id=product[0]) }}" 
+               class="cart-btn">
+               Add to Cart
+            </a>
+
+            <a href="{{ url_for('chat_seller', product_id=product[0]) }}" 
+               class="chat-btn">
+               Chat with Seller
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

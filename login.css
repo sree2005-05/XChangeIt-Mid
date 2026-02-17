@@ -1,0 +1,114 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Background */
+body {
+    font-family: Arial, sans-serif;
+    background: whitesmoke;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Logo */
+.logo {
+    margin-top: 40px;
+}
+
+.logo h1 {
+    color: rgb(34, 112, 185);
+    font-size: 38px;
+    font-weight: bold;
+}
+
+/* Login Card */
+.login-card {
+    background: white;
+    width: 420px;
+    padding: 40px;
+    margin-top: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+/* Welcome Text */
+.login-card h2 {
+    color:  rgb(34, 112, 185);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* Login Container */
+.login-container h2 {
+    margin-bottom: 20px;
+    color: #0b1f5c;
+}
+
+/* Inputs */
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 2px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.login-container input:focus {
+    border-color: #1e3a8a;
+    outline: none;
+    box-shadow: 0 0 6px rgba(30, 58, 138, 0.3);
+}
+
+/* Login Button */
+.login-container button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background: #1e3a8a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-container button[type="submit"]:hover {
+    background: #0b1f5c;
+    transform: scale(1.03);
+}
+
+/* Divider */
+.divider {
+    margin: 20px 0;
+    color: #888;
+    font-size: 14px;
+}
+
+
+/* Signup Text */
+.signup-text {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.signup-text a {
+    color: #1e3a8a;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.signup-text a:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='cart.css') }}">
+</head>
+<body>
+
+<h2>Your Cart </h2>
+
+<div class="cart-container">
+
+{% if items %}
+
+    {% for item in items %}
+    <div class="cart-item">
+
+        <!-- Product Image -->
+        {% if item['image1'] %}
+            <img src="{{ url_for('static', filename='uploads/' + item['image1']) }}">
+        {% else %}
+            <img src="{{ url_for('static', filename='default.png') }}">
+        {% endif %}
+
+        <!-- Product Details -->
+        <div class="cart-details">
+            <h3>{{ item['name'] }}</h3>
+            <p>Price: ₹{{ item['price'] }}</p>
+        </div>
+
+    </div>
+    {% endfor %}
+
+    <!-- Total Section -->
+    <div class="cart-total">
+        Total: ₹{{ total }}
+        <br>
+        <a href="#" class="checkout-btn">Proceed to Checkout</a>
+    </div>
+
+{% else %}
+    <p style="text-align:center;">Your cart is empty 🛒</p>
+{% endif %}
+
+</div>
+
+</body>
+</html>

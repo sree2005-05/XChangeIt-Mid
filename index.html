@@ -1,0 +1,322 @@
+<!DOCTYPE html>                 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+
+</head>
+
+
+<body>
+  <a href="{{ url_for('sell') }}" class="floating-sell-btn">
+    + Sell / Rent
+</a>
+
+    <header  class="navbar">
+        <div class="logo">
+           <span class="Xchange">XChange</span><span class="it">It</span>
+          </div>
+        
+            <nav class="nav-links">
+                <a href="#main">Home</a>
+                 <div class="dropdown">
+                    <button class="dropbtn">Products ▾</button>
+                    <div class="dropdown-content">
+                       <a href="#products">Electronics</a>
+                       <a href="#products">Hostel Things</a>
+                       <a href="#products">Education</a>
+                       <a href="#products">Other Stationary</a>
+                     </div>
+               </div>
+                <a href="#how">How it works</a>
+
+    <a href="#testimonials">Testimonials</a>
+    <a href="#about">Meet us</a>
+    <a href="#faq">FAQs</a>
+    <a href="#support">Help & Support</a>
+   
+            </nav>
+            <div class="nav-actions">
+
+    {% if session.get('user') %}
+        <div class="user-section">
+            <span class="welcome-text">
+                Welcome, {{ session.get('user') }}
+            </span>
+
+            <a href="{{ url_for('logout') }}" class="logout-btn">
+                Logout
+            </a>
+        </div>
+    {% else %}
+        <a href="{{ url_for('login') }}" class="login-btn">
+            Login
+        </a>
+    {% endif %}
+
+</div>
+
+
+           
+            
+      </div>
+    </header>
+    <!--main home page-->
+    <section class="main" id="main">
+    <div class="main-content">
+        <h1>
+         Buy.Sell.<span class="blue">Reuse.</span>
+        </h1>
+         <pre class="subtitle">
+ Built for GEC Palakkad students trade smarter, save money, and
+ reuse within your campus community.
+        </pre>
+        
+       <a href="{{ url_for('explore') }}">
+
+        <button class="shop-now-btn">Shop Now</button>
+      
+
+    
+    </div>
+    </section>
+
+
+    
+<section class="how-it-works" id="how">
+  <h2>How XChangeIt Works</h2>
+  <p class="subtitle">
+    From listing to meeting, here's your complete journey on the safest campus marketplace
+  </p>
+
+  <div class="steps-container">
+
+    <!-- Step 1 -->
+    <div class="step-card">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <div class="icon-box">📷</div>
+        <div>
+          <h3>List Your Item</h3>
+          <p>Take a photo, set your price, and let our AI write the description. List in under 30 seconds!</p>
+          <div class="feature">Smart Feature: AI auto-categorizes and describes your item</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-card">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <div class="icon-box">👥</div>
+        <div>
+          <h3>Buyers Connect</h3>
+          <p>Students browse, find your item, and send a request. Only verified students can contact you.</p>
+          <div class="feature">Safe & Secure: Verified student-only marketplace</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-card">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <div class="icon-box">🔔</div>
+        <div>
+          <h3>Get Instant Notifications</h3>
+          <p>Receive push notifications when buyers show interest or message you. Never miss a potential sale!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step-card">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <div class="icon-box">🤝</div>
+        <div>
+          <h3>Meet & Exchange</h3>
+          <p>Chat securely and meet on campus to complete your transaction safely.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!--command-->
+   <section class="testimonials" id="testimonials">
+  <h2 class="testimonial-heading">
+    See what the XChangeIt community is saying
+  </h2>
+
+  {% if session.get('user') %}
+  <div style="text-align:center; margin-bottom:20px;">
+    <a href="{{ url_for('add_review') }}" class="add-review-btn">
+        + Add Your Review
+    </a>
+</div>
+
+
+     
+  </div>
+  {% endif %}
+
+  <div class="slider">
+
+    <div class="testimonial-wrapper">
+      <div class="testimonial-track">
+
+        {% for review in reviews %}
+        <div class="testimonial-card">
+          <div class="user">
+            <div class="avatar">
+              {{ review[0][0] }}
+            </div>
+            <h4>{{ review[0] }}</h4>
+          </div>
+
+          <p class="review">
+            {{ review[1] }}
+          </p>
+
+          <span class="year">
+            {{ review[2] }}
+          </span>
+        </div>
+        {% endfor %}
+
+        {% if reviews|length == 0 %}
+        <p style="text-align:center; width:100%;">
+          No reviews yet. Be the first to add one!
+        </p>
+        {% endif %}
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!--faq-->
+<section class="faq-section" id="faq">
+  <div class="faq-container">
+    
+    <h2 class="faq-heading">Frequently Asked Questions</h2>
+
+    <!-- FAQ 1 -->
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Can I sell items now and deliver them later?</span>
+        <span class="faq-icon">&#9654;</span>
+      </div>
+      <div class="faq-answer">
+        Yes, you can list your item now and coordinate delivery timing directly with the buyer.
+      </div>
+    </div>
+
+    <!-- FAQ 2 -->
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>I’m a fresher — can I use CampusOlx?</span>
+        <span class="faq-icon">&#9654;</span>
+      </div>
+      <div class="faq-answer">
+        Yes, all verified campus students can use CampusOlx to buy and sell items.
+      </div>
+    </div>
+
+    <!-- FAQ 3 -->
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>How do I contact a seller?</span>
+        <span class="faq-icon">&#9654;</span>
+      </div>
+      <div class="faq-answer">
+        You can contact the seller using the message button available on the product page.
+      </div>
+    </div>
+
+    <!-- FAQ 4 -->
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Is it free to list items?</span>
+        <span class="faq-icon">&#9654;</span>
+      </div>
+      <div class="faq-answer">
+        Yes, listing items on CampusOlx is completely free for students.
+      </div>
+    </div>
+
+    <!-- FAQ 5 -->
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Does CampusOlx handle payments?</span>
+        <span class="faq-icon">&#9654;</span>
+      </div>
+      <div class="faq-answer">
+        Payments are handled directly between buyer and seller by mutual agreement.
+      </div>
+    </div>
+
+  </div>
+</section>
+<!--    footer -->
+    <footer class="footer">
+  <div class="footer-container">
+
+    <!-- Column 1 -->
+    <div class="footer-col">
+      <h2 class="footer-logo">XChange<span>It</span></h2>
+      <p class="footer-text">
+        XChangeIt is a safe student marketplace to buy and sell items within your campus community.
+      </p>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#how">How it Works</a></li>
+        <li><a href="#faq">FAQs</a></li>
+        <li><a href="#about">About Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="footer-col">
+      <h3>Support</h3>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Safety Tips</a></li>
+        <li><a href="#">Report Issue</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <p>Email: support@campusolx.com</p>
+      <p>Location: Your Campus</p>
+      <div class="social-icons">
+        <a href="#">🌐</a>
+        <a href="#">📘</a>
+        <a href="#">📸</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom -->
+  <div class="footer-bottom">
+    © 2026 CampusOlx. All Rights Reserved.
+  </div>
+</footer>
+
+  <script src="js/script.js"></script>
+    </body>
+  
+</html>

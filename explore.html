@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Explore - XChangeIt</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='explore.css') }}">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="logo">
+        XChange<span>It</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('explore') }}" 
+           class="{% if category=='all' %}active{% endif %}">
+           All
+        </a>
+
+        <a href="{{ url_for('explore', category='buy') }}" 
+           class="{% if category=='buy' %}active{% endif %}">
+           Buy
+        </a>
+
+        <a href="{{ url_for('explore', category='rent') }}" 
+           class="{% if category=='rent' %}active{% endif %}">
+           Rent
+        </a>
+    </div>
+
+    <div class="nav-icons">
+        <a href="#"><i class="fa-regular fa-heart"></i></a>
+        <a href="#"><i class="fa-solid fa-magnifying-glass"></i></a>
+        <a href="#"><i class="fa-regular fa-user"></i></a>
+        <a href="{{ url_for('cart') }}">
+    <i class="fa-solid fa-cart-shopping"></i>
+</a>
+
+    </div>
+
+</nav>
+
+<!-- PRODUCTS SECTION -->
+<section class="products-container">
+
+    {% for product in products %}
+    <div class="product-card"
+         onclick="window.location.href='{{ url_for('product_detail', product_id=product[0]) }}'">
+
+        <!-- 🔥 PRODUCT IMAGE -->
+        <div class="product-image">
+            {% if product[6] %}
+                <img src="{{ url_for('static', filename='uploads/' + product[6]) }}" 
+                     alt="{{ product[1] }}">
+            {% else %}
+                <img src="{{ url_for('static', filename='default.png') }}" 
+                     alt="No Image">
+            {% endif %}
+        </div>
+
+        <!-- PRODUCT INFO -->
+        <div class="product-info">
+            <h3>{{ product[1] }}</h3>
+            <p class="price">₹ {{ product[2] }}</p>
+            <p class="description">{{ product[3] }}</p>
+
+            <button class="wishlist-btn"
+                    onclick="event.stopPropagation()">
+                Add to Wishlist
+            </button>
+        </div>
+
+    </div>
+    {% endfor %}
+
+    {% if products|length == 0 %}
+    <p class="no-products">No products available.</p>
+    {% endif %}
+
+</section>
+
+</body>
+</html>

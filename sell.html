@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sell / Rent Item</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='sell.css') }}">
+</head>
+<body>
+
+<div class="sell-container">
+    <h2>Post Your Item</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Product Name</label>
+        <input type="text" name="name" required>
+
+        <label>Price (₹)</label>
+        <input type="number" name="price" required>
+
+        <label>One Line Description</label>
+        <input type="text" name="short_desc" required>
+
+        <label>Detailed Description</label>
+        <textarea name="detailed_desc" rows="5" required></textarea>
+
+        <label>Upload Images (Up to 5)</label>
+        <input type="file" name="image1">
+        <input type="file" name="image2">
+        <input type="file" name="image3">
+        <input type="file" name="image4">
+        <input type="file" name="image5">
+
+        <label>Category</label>
+        <div class="radio-group">
+            <input type="radio" name="category" value="buy" required> Sell
+            <input type="radio" name="category" value="rent"> Rent
+        </div>
+
+        <button type="submit">Done</button>
+
+    </form>
+</div>
+
+</body>
+</html>

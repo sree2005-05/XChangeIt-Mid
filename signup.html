@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Join the Community</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='signup.css') }}">
+</head>
+<body>
+
+<div class="signup-container">
+    <h2>Join the Community!</h2>
+
+    <form method="POST">
+        <input type="text" name="name" placeholder="Full Name" required>
+
+        <input type="email" 
+               name="email"
+               placeholder="University Email (@gecskp.ac.in)"
+               pattern="^[a-zA-Z0-9._%+-]+@gecskp\.ac\.in$"
+               required>
+
+        <input type="password" 
+               name="password"
+               placeholder="Password"
+               minlength="8"
+               required>
+
+        <button type="submit">Create Account</button>
+    </form>
+
+</div>
+
+</body>
+</html>

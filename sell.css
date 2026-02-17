@@ -1,0 +1,95 @@
+/* ===== PAGE BACKGROUND ===== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f2f4f5;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.sell-container {
+    width: 500px;
+    max-width: 90%;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== HEADING ===== */
+.sell-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #002f34;
+}
+
+/* ===== LABELS ===== */
+.sell-container label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* ===== INPUT FIELDS ===== */
+.sell-container input[type="text"],
+.sell-container input[type="number"],
+.sell-container textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.sell-container input:focus,
+.sell-container textarea:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0,123,255,0.3);
+}
+
+/* ===== FILE INPUT ===== */
+.sell-container input[type="file"] {
+    margin-top: 8px;
+    display: block;
+}
+
+/* ===== RADIO BUTTON SECTION ===== */
+.radio-group {
+    margin-top: 10px;
+}
+
+.radio-group input {
+    margin-right: 5px;
+    margin-left: 10px;
+}
+
+/* ===== SUBMIT BUTTON ===== */
+.sell-container button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.sell-container button:hover {
+    background: #0056b3;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    .sell-container {
+        padding: 20px;
+    }
+}
